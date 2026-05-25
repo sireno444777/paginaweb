@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMON SLAYER</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Times New Roman, sans-serif;
+            background-image: url('https://i.redd.it/5e6w9dr20wdd1.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav {
+            background-color: #f2f2f2;
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+        nav ul li a {
+            color: #333;
+            text-decoration: none;
+        }
+        section {
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        form {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        input[type="text"],
+        input[type="password"] {
+            padding: 4.5px;
+            margin: 5px 0;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+        }
+        input[type="submit"],
+        button {
+            background-color: #ff5050;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        input[type="submit"]:hover,
+        button:hover {
+            background-color: #e60000;
+        }
+        #mensaje-bienvenida {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #00ffcc;
+        }
+        .message {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: #00ffcc;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>¡MARKETING DE KNY!</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#mangas">MANGAS</a></li>
+        </ul>
+    </nav>
+
+    <audio controls autoplay>
+        <source src="2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="content">
+        <center>
+            <h1>BIENVENIDOS</h1>
+            <img src="kny.gif" alt="Demon Slayer gif" />
+        </center>
+
+        <!-- REGISTRO -->
+        <center>
+            <h2>Registro</h2>
+            <form onsubmit="registrar(); return false;">
+                <input type="text" id="reg-username" placeholder="Nombre de usuario" required>
+                <input type="password" id="reg-password" placeholder="Contraseña" required>
+                <input type="submit" value="Registrarse">
+                <div id="reg-msg" class="message"></div>
+            </form>
+
+            <!-- LOGIN -->
+            <h2>Iniciar Sesión</h2>
+            <form onsubmit="iniciarSesion(); return false;">
+                <input type="text" id="login-username" placeholder="Nombre de usuario" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <input type="submit" value="Iniciar Sesión">
+                <div id="login-msg" class="message"></div>
+            </form>
+
+            <!-- Bienvenida -->
+            <div id="mensaje-bienvenida"></div>
+        </center>
+    </div>
+
+    <script>
+        // Registro de usuarios
+        function registrar() {
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (!username || !password) {
+                mostrarMensaje('reg-msg', 'Completa todos los campos.', true);
+                return;
+            }
+
+            let usuarios = JSON.parse(localStorage.getItem('usuarios') || '{}');
+
+            if (usuarios[username]) {
+                mostrarMensaje('reg-msg', 'Este usuario ya está registrado.', true);
+                return;
+            }
+
+            usuarios[username] = password;
+            localStorage.setItem('usuarios', JSON.stringify(usuarios));
+
+            mostrarMensaje('reg-msg', '¡Usuario registrado con éxito!');
+            limpiarCampos(['reg-username', 'reg-password']);
+        }
+
+        // Inicio de sesión
+        function iniciarSesion() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!username || !password) {
+                mostrarMensaje('login-msg', 'Completa todos los campos.', true);
+                return;
+            }
+
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '{}');
+
+            if (usuarios[username] && usuarios[username] === password) {
+                mostrarMensaje('login-msg', 'Inicio de sesión exitoso.');
+                document.getElementById('mensaje-bienvenida').innerText = `Bienvenido, ${username}!`;
+
+                // 🔁 Redirección tras inicio de sesión exitoso
+                window.location.href = "lol.html"; // <-- CAMBIA ESTA URL
+            } else {
+                mostrarMensaje('login-msg', 'Usuario o contraseña incorrectos.', true);
+                document.getElementById('mensaje-bienvenida').innerText = '';
+            }
+
+            limpiarCampos(['login-username', 'login-password']);
+        }
+
+        // Función para mostrar mensajes
+        function mostrarMensaje(id, texto, error = false) {
+            const msgDiv = document.getElementById(id);
+            msgDiv.textContent = texto;
+            msgDiv.className = error ? 'message error' : 'message success';
+        }
+
+        // Limpiar campos
+        function limpiarCampos(ids) {
+            ids.forEach(id => document.getElementById(id).value = '');
+        }
+    </script>
+</body>
+</html>
